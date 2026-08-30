@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زنقة — ستريت وير من عمّان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141414;
+    --bg-alt:#191919;
+    --card:#1d1d1d;
+    --line:#2c2c2c;
+    --ink:#f2efe8;
+    --muted:#8b8f96;
+    --orange:#ff4d1c;
+    --lime:#d6ff45;
+    --font-display:'Cairo', sans-serif;
+    --font-body:'Tajawal', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.035;
+    mix-blend-mode:overlay;
+    pointer-events:none;
+    z-index:999;
+  }
+  .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block;max-width:100%;}
+  .mono{font-family:var(--font-mono);letter-spacing:.03em;}
+
+  ::selection{background:var(--lime);color:var(--bg);}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;}
+
+  /* ---------- Ticker ---------- */
+  .ticker{
+    background:var(--orange);
+    color:var(--bg);
+    overflow:hidden;
+    white-space:nowrap;
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:.78rem;
+    letter-spacing:.08em;
+    padding:7px 0;
+  }
+  .ticker-track{
+    display:inline-flex;
+    gap:2.5rem;
+    animation:ticker 26s linear infinite;
+  }
+  .ticker-track span{display:inline-flex;align-items:center;gap:2.5rem;}
+  .ticker-track span::after{content:"—";opacity:.6;}
+  @keyframes ticker{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(20,20,20,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-weight:900;
+    font-size:1.6rem;
+    letter-spacing:-.01em;
+  }
+  .logo span{color:var(--orange);}
+  .nav-links{display:flex;gap:2rem;font-weight:500;}
+  .nav-links a{position:relative;padding:4px 0;}
+  .nav-links a::after{
+    content:"";position:absolute;bottom:0;right:0;left:0;height:2px;
+    background:var(--lime);transform:scaleX(0);transform-origin:left;
+    transition:transform .25s ease;
+  }
+  .nav-links a:hover::after{transform:scaleX(1);}
+  .nav-right{display:flex;align-items:center;gap:1.1rem;}
+  .cart-btn{
+    display:flex;align-items:center;gap:.4rem;
+    border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-family:var(--font-mono);font-size:.8rem;
+    transition:border-color .2s ease;
+  }
+  .cart-btn:hover{border-color:var(--lime);}
+  .menu-toggle{
+    display:none;background:none;border:1px solid var(--line);
+    border-radius:8px;width:38px;height:38px;color:var(--ink);
+    font-size:1.1rem;cursor:pointer;
+  }
+  .mobile-menu{
+    display:none;flex-direction:column;gap:1rem;
+    padding:0 24px 20px;border-bottom:1px solid var(--line);
+  }
+  .mobile-menu.open{display:flex;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:110px 0 90px;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,77,28,.12), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(214,255,69,.08), transparent 45%),
+      var(--bg);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size:16px 16px;
+    mask-image:linear-gradient(to bottom, black, transparent 85%);
+  }
+  .hero-inner{position:relative;text-align:center;z-index:2;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-family:var(--font-mono);font-size:.78rem;letter-spacing:.1em;
+    color:var(--lime);border:1px dashed var(--line);
+    border-radius:999px;padding:6px 16px;margin-bottom:28px;
+  }
+  .eyebrow::before{content:"●";color:var(--orange);font-size:.6rem;}
+  .wordmark{
+    font-family:var(--font-display);
+    font-weight:900;
+    font-size:clamp(4.5rem, 15vw, 10rem);
+    line-height:.9;
+    letter-spacing:-.02em;
+    animation:stampIn .7s cubic-bezier(.2,.9,.3,1.1) both;
+  }
+  @keyframes stampIn{
+    0%{opacity:0;transform:scale(1.5) rotate(-6deg);}
+    100%{opacity:1;transform:scale(1) rotate(0);}
+  }
+  .tagline{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(1.1rem, 2.5vw, 1.6rem);
+    color:var(--muted);margin-top:18px;
+  }
+  .hero-cta{
+    display:flex;justify-content:center;gap:16px;margin-top:44px;flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-family:var(--font-display);font-weight:700;font-size:.95rem;
+    padding:15px 30px;border-radius:999px;transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--lime);color:var(--bg);}
+  .btn-primary:hover{box-shadow:0 8px 24px rgba(214,255,69,.25);}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--orange);color:var(--orange);}
+  .arrow{transition:transform .2s ease;}
+  .btn:hover .arrow{transform:translateX(-4px);}
+
+  .stamp{
+    position:absolute;
+    width:118px;height:118px;border-radius:50%;
+    border:2px dashed var(--orange);
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+    font-family:var(--font-mono);font-weight:600;font-size:.85rem;
+    color:var(--orange);letter-spacing:.05em;
+    transform:rotate(-12deg);
+  }
+  .stamp-hero{top:60px;left:6%;animation:stampIn .8s .2s cubic-bezier(.2,.9,.3,1.1) both;}
+
+  /* ---------- Stats ---------- */
+  .stats{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--bg-alt);
+  }
+  .stats-inner{
+    display:flex;flex-wrap:wrap;
+  }
+  .stat{
+    flex:1 1 200px;
+    padding:26px 24px;
+    text-align:center;
+    border-left:1px dashed var(--line);
+    font-family:var(--font-mono);font-size:.82rem;color:var(--muted);
+    letter-spacing:.03em;
+  }
+  .stat:last-child{border-left:none;}
+  .stat b{display:block;color:var(--ink);font-family:var(--font-display);font-size:1rem;margin-bottom:4px;}
+
+  /* ---------- Section head ---------- */
+  section{padding:100px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:1rem;margin-bottom:52px;flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-family:var(--font-display);font-weight:900;
+    font-size:clamp(1.8rem,4vw,2.6rem);
+  }
+  .section-head h2 .mono{color:var(--orange);font-size:.5em;vertical-align:middle;}
+  .section-head p{color:var(--muted);max-width:340px;}
+
+  /* ---------- Featured product ---------- */
+  .featured{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .feature-tee{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;}
+  .feature-tee-label{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:14px;font-family:var(--font-mono);font-size:.75rem;color:var(--muted);
+  }
+  .feature-tee-canvas{
+    background:
+      radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0/14px 14px,
+      var(--bg-alt);
+    border-radius:12px;padding:12px;
+  }
+  .feature-meta{
+    display:flex;justify-content:center;align-items:center;gap:16px;
+    margin-top:40px;flex-wrap:wrap;
+  }
+  .feature-meta .price-stamp{transform:none;}
+
+  /* ---------- Product grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:22px;
+  }
+  .product-card{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 22px 22px;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .product-card:hover{
+    transform:translateY(-6px) rotate(-.6deg);
+    border-color:var(--lime);
+    box-shadow:0 16px 32px rgba(0,0,0,.4);
+  }
+  .card-icon{
+    height:120px;display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0/12px 12px,
+      var(--bg-alt);
+    border-radius:12px;margin-bottom:18px;
+  }
+  .card-icon svg{width:64px;height:64px;stroke:var(--ink);}
+  .product-card:hover .card-icon svg{stroke:var(--lime);}
+  .card-code{font-family:var(--font-mono);font-size:.7rem;color:var(--muted);letter-spacing:.05em;}
+  .card-title{font-family:var(--font-display);font-weight:700;font-size:1.05rem;margin:8px 0 14px;}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;}
+  .price-stamp{
+    font-family:var(--font-mono);font-weight:600;font-size:.82rem;
+    border:1px dashed var(--orange);color:var(--orange);
+    border-radius:999px;padding:5px 12px;transform:rotate(-4deg);
+  }
+  .card-tag{
+    font-family:var(--font-mono);font-size:.68rem;color:var(--muted);
+    border:1px solid var(--line);border-radius:6px;padding:3px 8px;
+  }
+
+  /* ---------- Story ---------- */
+  .story{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .story-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center;}
+  .story-visual{
+    position:relative;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border:1px dashed var(--line);border-radius:20px;
+    padding:60px 20px;text-align:center;
+  }
+  .story-year{font-family:var(--font-display);font-weight:900;font-size:3.4rem;color:var(--lime);}
+  .story-sub{font-family:var(--font-mono);font-size:.8rem;color:var(--muted);letter-spacing:.2em;margin-top:6px;}
+  .story-text h2{font-family:var(--font-display);font-weight:900;font-size:2.2rem;margin-bottom:22px;}
+  .story-text p{color:var(--muted);margin-bottom:16px;max-width:520px;}
+  .story-text p b{color:var(--ink);}
+
+  /* ---------- Categories ---------- */
+  .cat-row{
+    display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;
+    scrollbar-width:none;
+  }
+  .cat-row::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto;
+    font-family:var(--font-display);font-weight:700;font-size:.95rem;
+    border:1px solid var(--line);border-radius:999px;
+    padding:14px 26px;white-space:nowrap;
+    transition:border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .chip:hover{border-color:var(--lime);background:rgba(214,255,69,.06);}
+
+  /* ---------- Quote ---------- */
+  .quote{text-align:center;}
+  .quote blockquote{
+    font-family:var(--font-display);font-weight:900;
+    font-size:clamp(1.6rem,4.5vw,3rem);
+    line-height:1.35;max-width:820px;margin:0 auto;
+    -webkit-text-stroke:1px var(--line);
+  }
+  .quote blockquote span{color:var(--lime);-webkit-text-stroke:0;}
+  .quote cite{
+    display:block;margin-top:24px;font-style:normal;
+    font-family:var(--font-mono);font-size:.8rem;color:var(--muted);letter-spacing:.1em;
+  }
+
+  /* ---------- Newsletter ---------- */
+  .newsletter{
+    background:var(--bg-alt);border-top:1px solid var(--line);
+  }
+  .ticket{
+    position:relative;
+    border:1px dashed var(--line);
+    border-radius:20px;
+    padding:50px 40px;
+    display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;
+    background:
+      radial-gradient(circle at 0 50%, var(--bg) 0 10px, transparent 11px) left/100% 20px repeat-y,
+      var(--card);
+  }
+  .ticket h3{font-family:var(--font-display);font-weight:900;font-size:1.7rem;margin-bottom:8px;}
+  .ticket p{color:var(--muted);font-size:.92rem;}
+  .ticket-form{display:flex;gap:10px;flex-wrap:wrap;}
+  .ticket-form input{
+    background:var(--bg-alt);border:1px solid var(--line);border-radius:999px;
+    padding:14px 20px;color:var(--ink);font-family:var(--font-body);min-width:230px;
+  }
+  .ticket-form input:focus{outline:none;border-color:var(--lime);}
+  .ticket-form button{
+    background:var(--orange);color:var(--bg);border:none;border-radius:999px;
+    padding:14px 26px;font-family:var(--font-display);font-weight:700;cursor:pointer;
+    transition:transform .2s ease;
+  }
+  .ticket-form button:hover{transform:translateY(-2px);}
+  .fine-print{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);margin-top:10px;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:70px 0 30px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;
+    padding-bottom:50px;border-bottom:1px solid var(--line);
+  }
+  .footer-brand .logo{margin-bottom:12px;}
+  .footer-brand p{color:var(--muted);font-size:.88rem;max-width:260px;}
+  .footer-col h4{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);letter-spacing:.1em;margin-bottom:16px;}
+  .footer-col ul li{margin-bottom:10px;}
+  .footer-col ul li a:hover{color:var(--lime);}
+  .barcode{
+    display:flex;align-items:flex-end;gap:2px;height:38px;margin-top:18px;
+  }
+  .barcode span{display:block;width:3px;background:var(--muted);}
+  .bottom-bar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:24px;font-family:var(--font-mono);font-size:.75rem;color:var(--muted);
+    flex-wrap:wrap;gap:10px;
+  }
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .feature-grid{grid-template-columns:1fr;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .story-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .stamp-hero{width:90px;height:90px;font-size:.7rem;top:30px;left:4%;}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+    .grid{grid-template-columns:1fr;}
+    .stats-inner{flex-direction:column;}
+    .stat{border-left:none;border-bottom:1px dashed var(--line);}
+    .stat:last-child{border-bottom:none;}
+    section{padding:70px 0;}
+    .ticket{flex-direction:column;text-align:center;padding:36px 24px;}
+    .footer-grid{grid-template-columns:1fr;gap:30px;}
+  }
+
+  /* Cart Drawer Styles */
+  #cartDrawer{position:fixed;inset:0;z-index:2000;display:none}
+  #cartDrawer.open{display:block}
+  #cartDrawer .cart-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65)}
+  #cartDrawer .cart-panel{position:absolute;top:0;right:0;width:min(430px,100%);height:100%;background:#191919;border-left:1px solid #2c2c2c;padding:24px;overflow:auto}
+  .cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  .cart-head h3{font-family:var(--font-display);font-size:1.5rem}
+  .cart-close{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 11px;cursor:pointer}
+  .cart-item{padding:15px 0;border-bottom:1px dashed var(--line)}
+  .cart-item b{font-family:var(--font-display)}
+  .cart-item small{color:var(--muted)}
+  .qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .qty button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:5px 9px;cursor:pointer}
+  .cart-total{display:flex;justify-content:space-between;margin:22px 0;font-family:var(--font-display);font-size:1.15rem}
+  .checkout{width:100%;border:0;background:var(--lime);color:var(--bg);padding:14px;border-radius:999px;font-family:var(--font-display);font-weight:700;cursor:pointer}
+  .checkout-form{display:none;margin-top:20px}
+  .checkout-form.open{display:block}
+  .checkout-form input,.checkout-form textarea{width:100%;margin:6px 0;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-family:var(--font-body)}
+  .checkout-form textarea{min-height:80px;resize:vertical}
+  .whatsapp{display:block;text-align:center;margin-top:10px;padding:13px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+  .empty{color:var(--muted);text-align:center;padding:40px 10px}
+  .add-cart{margin-top:12px;width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px;border-radius:999px;cursor:pointer;font-family:var(--font-display);font-weight:700}
+</style>
+</head>
+<body>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>DROP 03 متوفر الآن — الكمية محدودة</span>
+      <span>شحن لجميع محافظات الأردن</span>
+      <span>DROP 03 متوفر الآن — الكمية محدودة</span>
+      <span>شحن لجميع محافظات الأردن</span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner container">
+      <a href="#" class="logo">زنقة<span>.</span></a>
+      <nav class="nav-links">
+        <a href="#featured">القطعة الأولى</a>
+        <a href="#drop">التشكيلة</a>
+        <a href="#story">قصتنا</a>
+        <a href="#categories">الفئات</a>
+        <a href="#join">تواصل</a>
+      </nav>
+      <div class="nav-right">
+        <a href="#drop" class="cart-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>0</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#featured">القطعة الأولى</a>
+      <a href="#drop">التشكيلة</a>
+      <a href="#story">قصتنا</a>
+      <a href="#categories">الفئات</a>
+      <a href="#join">تواصل</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="stamp stamp-hero">DROP<br>03</div>
+    <div class="container hero-inner">
+      <span class="eyebrow">من عمّان للشارع</span>
+      <h1 class="wordmark">زنقة</h1>
+      <p class="tagline">مش موضة... أسلوب.</p>
+      <div class="hero-cta">
+        <a href="#drop" class="btn btn-primary">شوف التشكيلة <span class="arrow">←</span></a>
+        <a href="#story" class="btn btn-ghost">قصتنا</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="container stats-inner">
+      <div class="stat"><b>100%</b>تصميم وطباعة محلية</div>
+      <div class="stat"><b>48 ساعة</b>توصيل داخل عمّان</div>
+      <div class="stat"><b>عدد محدود</b>من كل قطعة بكل دروب</div>
+    </div>
+  </div>
+
+  <section class="featured reveal" id="featured">
+    <div class="container">
+      <div class="section-head">
+        <h2>أول قطعة رسمية <span class="mono">// ZNQ-007</span></h2>
+        <p>شعار "زنقة" أبيض قدّام مع ختم غريب صغير، وشريط تحذير قطري ملفت من الخلف.</p>
+      </div>
+      <div class="feature-grid">
+
+        <div class="feature-tee">
+          <div class="feature-tee-label"><span>الأمام</span><span class="mono">FRONT</span></div>
+          <div class="feature-tee-canvas">
+            <svg viewBox="0 0 240 300" width="100%" role="img" aria-label="طبعة صدر — شعار زنقة أبيض وختم قطط الزنقة">
+              <path d="M95,26 C105,34 135,34 145,26 L180,34 L210,60 L188,92 L168,80 L168,270 Q168,276 162,276 L78,276 Q72,276 72,270 L72,80 L52,92 L30,60 L60,34 Z"
+                    fill="#0f0f0f" stroke="#3a3a3a" stroke-width="1.5"/>
+              <path d="M95,26 C105,34 135,34 145,26" fill="none" stroke="#3a3a3a" stroke-width="2"/>
+
+              <text x="120" y="175" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="52" fill="#ffffff">زنقة</text>
+
+              <g transform="translate(100,236)">
+                <circle r="27" fill="var(--bg)" stroke="var(--lime)" stroke-width="2" stroke-dasharray="4 4"/>
+                <g transform="translate(0,-9)">
+                  <path d="M-7,-4 L-3,-12 L-1,-4 Z" fill="var(--ink)"/>
+                  <path d="M7,-4 L3,-12 L1,-4 Z" fill="var(--ink)"/>
+                  <circle cx="0" cy="1" r="7" fill="var(--ink)"/>
+                  <circle cx="-2.5" cy="0" r=".8" fill="var(--bg)"/>
+                  <circle cx="2.5" cy="0" r=".8" fill="var(--bg)"/>
+                </g>
+                <text text-anchor="middle" y="15" font-family="IBM Plex Mono" font-weight="600" font-size="6.5" fill="var(--lime)">بموافقة</text>
+                <text text-anchor="middle" y="22" font-family="IBM Plex Mono" font-weight="600" font-size="6.5" fill="var(--ink)">قطط الزنقة #٧</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="feature-tee">
+          <div class="feature-tee-label"><span>الخلف</span><span class="mono">BACK</span></div>
+          <div class="feature-tee-canvas">
+            <svg viewBox="0 0 240 300" width="100%" role="img" aria-label="طبعة ظهر — شريط تحذير قطري وشعار زنقة كبير فوقه">
+              <defs>
+                <pattern id="tape" width="20" height="56" patternUnits="userSpaceOnUse">
+                  <rect width="20" height="56" fill="var(--orange)"/>
+                  <rect width="10" height="56" fill="#141414"/>
+                </pattern>
+              </defs>
+              <path d="M100,26 L140,26 L180,34 L210,60 L188,92 L168,80 L168,270 Q168,276 162,276 L78,276 Q72,276 72,270 L72,80 L52,92 L30,60 L60,34 Z"
+                    fill="#0f0f0f" stroke="#3a3a3a" stroke-width="1.5"/>
+
+              <g transform="translate(120,150) rotate(-18)">
+                <rect x="-150" y="-27" width="300" height="54" fill="url(#tape)"/>
+                <text x="0" y="4" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="9" letter-spacing="1" fill="#141414">احذر — أسلوب معدي — احذر — أسلوب معدي</text>
+              </g>
+
+              <text x="120" y="160" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="58" fill="#ffffff" stroke="#141414" stroke-width="3" paint-order="stroke" transform="rotate(-4 120 150)">زنقة</text>
+
+              <g transform="translate(186,240) rotate(10)">
+                <circle r="22" fill="var(--bg)" stroke="var(--lime)" stroke-width="2" stroke-dasharray="4 4"/>
+                <text text-anchor="middle" y="-2" font-family="IBM Plex Mono" font-weight="600" font-size="8" fill="var(--ink)">DROP</text>
+                <text text-anchor="middle" y="9" font-family="IBM Plex Mono" font-weight="700" font-size="10" fill="var(--lime)">03</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+      <div class="feature-meta">
+        <span class="price-stamp">19 د.أ</span>
+        <span class="card-tag">قطن 220 جرام — سيلك سكرين</span>
+        <span class="card-tag">M – XXL</span>
+        <a href="#drop" class="btn btn-ghost">أضفها للسلة ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="drop reveal" id="drop">
+    <div class="container">
+      <div class="section-head">
+        <h2>تشكيلة الدروب <span class="mono">// 03</span></h2>
+        <p>كل قطعة إلها كود خاص فيها. لما تخلص، ما ترجع تنباع.</p>
+      </div>
+      <div class="grid">
+
+        <article class="product-card">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10c0-3 4-5 10-5s10 2 10 5"/>
+              <path d="M14 20 22 10h20l8 10-6 6-2-3v27a3 3 0 0 1-3 3H25a3 3 0 0 1-3-3V33l-2 3z"/>
+              <circle cx="32" cy="24" r="2" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <span class="card-code mono">ZNQ-014</span>
+          <h3 class="card-title">هودي زنقة الأسود</h3>
+          <div class="card-foot">
+            <span class="price-stamp">32 د.أ</span>
+            <span class="card-tag">S – XL</span>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 8h24l2 10-3 30h-9l-2-20-2 20h-9l-3-30z"/>
+              <rect x="16" y="20" width="7" height="9" rx="1"/>
+              <rect x="41" y="20" width="7" height="9" rx="1"/>
+            </svg>
+          </div>
+          <span class="card-code mono">ZNQ-021</span>
+          <h3 class="card-title">كارجو ستريت</h3>
+          <div class="card-foot">
+            <span class="price-stamp">38 د.أ</span>
+            <span class="card-tag">30 – 36</span>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64">
+              <text x="32" y="39" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="20" fill="#ffffff">زنقة</text>
+            </svg>
+          </div>
+          <span class="card-code mono">ZNQ-007</span>
+          <h3 class="card-title">تيشيرت زنقة الأسود</h3>
+          <a href="#featured" class="mono" style="font-size:.68rem;color:var(--lime);display:inline-block;margin-bottom:10px;">شوف التصميم الكامل ←</a>
+          <div class="card-foot">
+            <span class="price-stamp">19 د.أ</span>
+            <span class="card-tag">M – XXL</span>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 34a22 22 0 0 1 44 0z"/>
+              <path d="M8 34h48"/>
+              <path d="M44 30h12v4H44z"/>
+            </svg>
+          </div>
+          <span class="card-code mono">ZNQ-030</span>
+          <h3 class="card-title">كاب سنابباك</h3>
+          <div class="card-foot">
+            <span class="price-stamp">15 د.أ</span>
+            <span class="card-tag">One Size</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="story reveal" id="story">
+    <div class="container story-grid">
+      <div class="story-visual">
+        <span class="story-year">٢٠١٩</span>
+        <span class="story-sub">EST. AMMAN</span>
+      </div>
+      <div class="story-text">
+        <h2>الحكاية</h2>
+        <p><b>بلشنا من زنقة صغيرة بعمّان</b> — مجموعة شباب تعبانين من إنهم يلبسوا نفس الشي اللي كل واحد لابسه. صممنا أول تيشيرت على ماكينة طباعة مستأجرة، وبعنا أول عشرين قطعة لأصحابنا قبل حتى ما نطلع صورة وحدة عالإنستا.</p>
+        <p>اليوم "زنقة" صارت توقيع، مش لوجو بس. كود لبس بيعرفه ناس الشارع. كل دروب محدود، كل قطعة إلها كود خاص، وكل تصميم مطبوع ومخيط بالأردن.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <h2>دور على أسلوبك</h2>
+      </div>
+      <div class="cat-row">
+        <a href="#drop" class="chip">هوديز</a>
+        <a href="#drop" class="chip">كارجو</a>
+        <a href="#drop" class="chip">تيشيرتات</a>
+        <a href="#drop" class="chip">كابات</a>
+        <a href="#drop" class="chip">اكسسوارات</a>
+        <a href="#drop" class="chip">جواكيت</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote reveal">
+    <div class="container">
+      <blockquote>الشارع مش مكان، الشارع <span>طريقة تفكير</span>.</blockquote>
+      <cite>— ZANQA</cite>
+    </div>
+  </section>
+
+  <section class="newsletter reveal" id="join">
+    <div class="container">
+      <div class="ticket">
+        <div>
+          <h3>خلك أول واحد يعرف</h3>
+          <p>سجل إيميلك ولا توفوتك أي دروب جديد.</p>
+        </div>
+        <div>
+          <div class="ticket-form">
+            <input type="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني">
+            <button type="button">سجلني</button>
+          </div>
+          <p class="fine-print">بدون سبام، وعد.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">زنقة<span>.</span></a>
+          <p>ستريت وير مصمم ومطبوع بالأردن. دروبات محدودة، أسلوب مش محدود.</p>
+          <div class="barcode" aria-hidden="true">
+            <span style="height:100%"></span><span style="height:60%"></span><span style="height:90%"></span><span style="height:40%"></span><span style="height:100%"></span><span style="height:70%"></span><span style="height:50%"></span><span style="height:95%"></span><span style="height:65%"></span><span style="height:100%"></span><span style="height:45%"></span><span style="height:80%"></span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>روابط</h4>
+          <ul>
+            <li><a href="#drop">التشكيلة</a></li>
+            <li><a href="#story">قصتنا</a></li>
+            <li><a href="#categories">الفئات</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الدعم</h4>
+          <ul>
+            <li><a href="#">سياسة الإرجاع</a></li>
+            <li><a href="shipping.html">الشحن والتوصيل</a></li>
+            <li><a href="#">تواصل معنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>تابعنا</h4>
+          <ul>
+            <li><a href="#">إنستغرام</a></li>
+            <li><a href="#">تيك توك</a></li>
+            <li><a href="#">واتساب</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom-bar">
+        <span>© 2026 زنقة. جميع الحقوق محفوظة.</span>
+        <span class="mono">MADE IN AMMAN</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer Component -->
+  <div id="cartDrawer" aria-hidden="true">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <aside class="cart-panel">
+      <div class="cart-head">
+        <h3>سلة المشتريات</h3>
+        <button class="cart-close" id="cartClose">إغلاق</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="cart-total"><span>الإجمالي</span><span id="cartTotal">0 د.أ</span></div>
+      <button class="checkout" id="checkoutBtn">إكمال الطلب</button>
+      <div class="checkout-form" id="checkoutForm">
+        <input id="customerName" placeholder="الاسم الكامل">
+        <input id="customerPhone" placeholder="رقم الهاتف" type="tel">
+        <input id="customerCity" placeholder="المحافظة / المدينة">
+        <textarea id="customerAddress" placeholder="العنوان بالتفصيل"></textarea>
+        <button class="whatsapp" id="placeOrderBtn" type="button">تأكيد الطلب</button>
+      </div>
+      <div id="orderSuccess" style="display:none;margin-top:14px;padding:16px;border:1px dashed var(--lime);border-radius:10px;background:rgba(214,255,69,.08);color:var(--lime);text-align:center;font-family:var(--font-display);font-weight:700">✅ تم إرسال طلبك بنجاح</div>
+    </aside>
+  </div>
+
+  <!-- Admin Dashboard Component -->
+  <div id="zanqaAdminLogin" style="display:none;min-height:100vh;background:#111;color:#fff;align-items:center;justify-content:center;padding:20px;font-family:Arial,sans-serif;direction:rtl;">
+    <form id="zanqaLoginForm" style="width:min(420px,100%);background:#1b1b1b;padding:30px;border-radius:18px;">
+      <h2 style="margin-top:0;">دخول إدارة زنقة</h2>
+      <p style="color:#aaa;">هذه الصفحة خاصة بصاحب المتجر.</p>
+      <input id="adminEmail" type="email" placeholder="البريد الإلكتروني" required style="width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #444;background:#222;color:#fff;">
+      <input id="adminPassword" type="password" placeholder="كلمة المرور" required style="width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #444;background:#222;color:#fff;">
+      <button type="submit" style="width:100%;padding:13px;margin-top:10px;border:0;border-radius:10px;cursor:pointer;">دخول</button>
+      <div id="loginError" style="color:#ff7777;margin-top:12px;"></div>
+    </form>
+  </div>
+
+  <section id="adminDashboard" style="display:none;min-height:100vh;background:#141414;color:#f2efe8;padding:40px 20px;font-family:Arial,sans-serif;">
+    <div style="max-width:1100px;margin:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px;">
+        <div>
+          <h1 style="margin:0 0 6px;">لوحة طلبات زنقة</h1>
+          <p style="margin:0;color:#8b8f96;">إدارة ومتابعة الطلبات من قاعدة البيانات</p>
+        </div>
+        <button id="adminRefresh" style="padding:12px 20px;border:0;border-radius:999px;cursor:pointer;">تحديث الطلبات</button>
+      </div>
+      <div id="adminMessage" style="margin-bottom:15px;color:#8b8f96;"></div>
+      <div style="overflow:auto;border:1px solid #2c2c2c;border-radius:14px;">
+        <table style="width:100%;border-collapse:collapse;min-width:850px;">
+          <thead>
+            <tr style="background:#191919;">
+              <th style="padding:14px;text-align:right;">رقم الطلب</th>
+              <th style="padding:14px;text-align:right;">العميل</th>
+              <th style="padding:14px;text-align:right;">الهاتف</th>
+              <th style="padding:14px;text-align:right;">المدينة</th>
+              <th style="padding:14px;text-align:right;">العنوان</th>
+              <th style="padding:14px;text-align:right;">المنتجات</th>
+              <th style="padding:14px;text-align:right;">الإجمالي</th>
+              <th style="padding:14px;text-align:right;">الحالة</th>
+              <th style="padding:14px;text-align:right;">التاريخ</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrdersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    window.ZANQA_SUPABASE_URL = "https://ygnmnqgbtoklslrqymgu.supabase.co";
+    window.ZANQA_SUPABASE_KEY = "sb_publishable_DgCGNDyDNejAaulOn7H0BA_6dL0IOgJ";
+    window.zanqaSupabase = window.supabase.createClient(window.ZANQA_SUPABASE_URL, window.ZANQA_SUPABASE_KEY);
+  </script>
+
+  <!-- Navigation & Reveal Script -->
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  </script>
+
+  <!-- Shopping Cart Logic -->
+  <script>
+  (function () {
+    'use strict';
+
+    var products = [
+      {code:'ZNQ-014', name:'هودي زنقة الأسود', price:32},
+      {code:'ZNQ-021', name:'كارجو ستريت', price:38},
+      {code:'ZNQ-007', name:'تيشيرت زنقة الأسود', price:19},
+      {code:'ZNQ-030', name:'كاب سنابباك', price:15}
+    ];
+
+    var cart = [];
+    try {
+      cart = JSON.parse(localStorage.getItem('zanqaCart') || '[]');
+      if (!Array.isArray(cart)) cart = [];
+    } catch (e) {
+      cart = [];
+    }
+
+    var drawer = document.getElementById('cartDrawer');
+    var itemsEl = document.getElementById('cartItems');
+    var totalEl = document.getElementById('cartTotal');
+    var cartBtn = document.querySelector('.cart-btn');
+    var cartCount = cartBtn ? cartBtn.querySelector('span') : null;
+
+    function total() {
+      var sum = 0;
+      cart.forEach(function (item) { sum += item.price * item.qty; });
+      return sum;
+    }
+
+    function save() {
+      try { localStorage.setItem('zanqaCart', JSON.stringify(cart)); } catch (e) {}
+      render();
+    }
+
+    function render() {
+      var count = 0;
+      cart.forEach(function (item) { count += item.qty; });
+      if (cartCount) cartCount.textContent = count;
+      totalEl.textContent = total() + ' د.أ';
+
+      if (!cart.length) {
+        itemsEl.innerHTML = '<div class="empty">السلة فارغة حاليًا.</div>';
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map(function (item, index) {
+        return '<div class="cart-item">' +
+          '<b>' + item.name + '</b><br><small>' + item.price + ' د.أ — ' + item.code + '</small>' +
+          '<div class="qty">' +
+          '<button data-act="dec" data-i="' + index + '">−</button>' +
+          '<span>' + item.qty + '</span>' +
+          '<button data-act="inc" data-i="' + index + '">+</button>' +
+          '<button data-act="remove" data-i="' + index + '">حذف</button>' +
+          '</div></div>';
+      }).join('');
+    }
+
+    function openCart() {
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeCart() {
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    if (cartBtn) cartBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      openCart();
+    });
+
+    document.getElementById('cartClose').addEventListener('click', closeCart);
+    document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+    document.querySelectorAll('.product-card').forEach(function (card, index) {
+      var product = products[index];
+      if (!product) return;
+
+      var button = document.createElement('button');
+      button.className = 'add-cart';
+      button.type = 'button';
+      button.textContent = 'أضف للسلة';
+
+      button.addEventListener('click', function () {
+        var existing = cart.find(function (item) { return item.code === product.code; });
+        if (existing) existing.qty += 1;
+        else cart.push({code:product.code, name:product.name, price:product.price, qty:1});
+        save();
+        openCart();
+      });
+
+      card.appendChild(button);
+    });
+
+    itemsEl.addEventListener('click', function (e) {
+      var button = e.target.closest('button[data-act]');
+      if (!button) return;
+
+      var index = Number(button.getAttribute('data-i'));
+      var action = button.getAttribute('data-act');
+
+      if (action === 'inc') cart[index].qty += 1;
+      if (action === 'dec') cart[index].qty -= 1;
+      if (action === 'remove' || cart[index].qty <= 0) cart.splice(index, 1);
+
+      save();
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', function () {
+      if (!cart.length) {
+        alert('أضف منتجًا إلى السلة أولًا.');
+        return;
+      }
+      document.getElementById('orderSuccess').style.display = 'none';
+      document.getElementById('checkoutForm').classList.toggle('open');
+    });
+
+    document.getElementById('placeOrderBtn').addEventListener('click', async function () {
+      var button = document.getElementById('placeOrderBtn');
+      var name = document.getElementById('customerName').value.trim();
+      var phone = document.getElementById('customerPhone').value.trim();
+      var city = document.getElementById('customerCity').value.trim();
+      var address = document.getElementById('customerAddress').value.trim();
+
+      if (!name || !phone || !city || !address) { alert('يرجى تعبئة الاسم والهاتف والمحافظة والعنوان.'); return; }
+      if (!cart.length) { alert('السلة فارغة.'); return; }
+
+      var orderNumber = 'ZNQ-' + Date.now();
+      var orderItems = cart.map(function(item) { return {code:item.code, name:item.name, price:item.price, qty:item.qty}; });
+      button.disabled = true;
+      button.textContent = 'جارٍ إرسال الطلب...';
+
+      try {
+        var result = await window.zanqaSupabase.from('orders').insert([{
+          order_number: orderNumber, customer_name: name, customer_phone: phone,
+          customer_city: city, customer_address: address, items: orderItems,
+          total: total(), status: 'جديد'
+        }]);
+        if (result.error) throw result.error;
+
+        cart = [];
+        save();
+        document.getElementById('checkoutForm').classList.remove('open');
+        document.getElementById('orderSuccess').textContent = '✅ تم إرسال طلبك بنجاح — رقم الطلب: ' + orderNumber;
+        document.getElementById('orderSuccess').style.display = 'block';
+        document.getElementById('customerName').value = '';
+        document.getElementById('customerPhone').value = '';
+        document.getElementById('customerCity').value = '';
+        document.getElementById('customerAddress').value = '';
+      } catch (error) {
+        console.error('Supabase order error:', error);
+        alert('تعذر إرسال الطلب حاليًا. يرجى المحاولة مرة أخرى.');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'تأكيد الطلب';
+      }
+    });
+
+    render();
+  }());
+  </script>
+
+  <!-- Admin Dashboard Logic -->
+  <script>
+  (function(){
+    const dashboard = document.getElementById('adminDashboard');
+    const body = document.getElementById('adminOrdersBody');
+    const message = document.getElementById('adminMessage');
+    const refresh = document.getElementById('adminRefresh');
+
+    function esc(value){
+      return String(value ?? '').replace(/[&<>"']/g, function(c){
+        return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'})[c];
+      });
+    }
+
+    function showAdmin(){
+      document.body.innerHTML = '';
+      document.body.appendChild(dashboard);
+      dashboard.style.display = 'block';
+      loadOrders();
+    }
+
+    async function loadOrders(){
+      message.textContent = 'جارٍ تحميل الطلبات...';
+      body.innerHTML = '';
+
+      const result = await window.zanqaSupabase
+        .from('orders')
+        .select('*')
+        .order('created_at', {ascending:false});
+
+      if(result.error){
+        console.error(result.error);
+        message.textContent = 'تعذر تحميل الطلبات. تأكد من إعداد صلاحيات لوحة الإدارة.';
+        return;
+      }
+
+      if(!result.data.length){
+        message.textContent = 'لا توجد طلبات حتى الآن.';
+        return;
+      }
+
+      message.textContent = 'عدد الطلبات: ' + result.data.length;
+
+      result.data.forEach(function(order){
+        const items = Array.isArray(order.items)
+          ? order.items.map(function(i){ return esc(i.name) + ' × ' + esc(i.qty); }).join('<br>')
+          : esc(order.items);
+
+        const tr = document.createElement('tr');
+        tr.style.borderTop = '1px solid #2c2c2c';
+        tr.innerHTML =
+          '<td style="padding:12px;">' + esc(order.order_number) + '</td>' +
+          '<td style="padding:12px;">' + esc(order.customer_name) + '</td>' +
+          '<td style="padding:12px;direction:ltr;text-align:right;">' + esc(order.customer_phone) + '</td>' +
+          '<td style="padding:12px;">' + esc(order.customer_city) + '</td>' +
+          '<td style="padding:12px;">' + esc(order.customer_address) + '</td>' +
+          '<td style="padding:12px;">' + items + '</td>' +
+          '<td style="padding:12px;">' + esc(order.total) + ' د.أ</td>' +
+          '<td style="padding:12px;">' +
+            '<select data-id="' + esc(order.id) + '" class="statusSelect" style="padding:8px;border-radius:8px;">' +
+              ['جديد','قيد التجهيز','تم الشحن','مكتمل','ملغي'].map(function(s){
+                return '<option value="' + esc(s) + '"' + (order.status === s ? ' selected' : '') + '>' + esc(s) + '</option>';
+              }).join('') +
+            '</select>' +
+          '</td>' +
+          '<td style="padding:12px;">' + new Date(order.created_at).toLocaleString('ar-JO') + '</td>';
+
+        body.appendChild(tr);
+      });
+
+      document.querySelectorAll('.statusSelect').forEach(function(select){
+        select.addEventListener('change', async function(){
+          const id = Number(this.dataset.id);
+          const status = this.value;
+          const result = await window.zanqaSupabase
+            .from('orders')
+            .update({status:status})
+            .eq('id', id);
+
+          if(result.error){
+            alert('تعذر تحديث حالة الطلب.');
+          } else {
+            message.textContent = 'تم تحديث حالة الطلب.';
+          }
+        });
+      });
+    }
+
+    refresh.addEventListener('click', loadOrders);
+
+    const loginBox = document.getElementById('zanqaAdminLogin');
+    const loginForm = document.getElementById('zanqaLoginForm');
+    const loginError = document.getElementById('loginError');
+
+    async function requireAdmin(){
+      const sessionResult = await window.zanqaSupabase.auth.getSession();
+      if(sessionResult.data.session){
+        showAdmin();
+      } else {
+        document.body.innerHTML = '';
+        document.body.appendChild(loginBox);
+        loginBox.style.display = 'flex';
+      }
+    }
+
+    loginForm.addEventListener('submit', async function(e){
+      e.preventDefault();
+      loginError.textContent = '';
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      const result = await window.zanqaSupabase.auth.signInWithPassword({email, password});
+      if(result.error){
+        loginError.textContent = 'بيانات الدخول غير صحيحة أو لم يتم إنشاء المستخدم بعد.';
+        return;
+      }
+      showAdmin();
+    });
+
+    if(new URLSearchParams(location.search).has('admin')){
+      requireAdmin();
+    }
+  })();
+  </script>
+</body>
+</html>
